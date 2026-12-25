@@ -29,7 +29,7 @@ public class CodewarsPollingWorker : BackgroundService
                 var leaderboardService = scope.ServiceProvider.GetRequiredService<ILeaderboardService>();
                 List<KataDTO> kataList = await leaderboardService.GetKatas();
 
-                foreach(MemberDTO m in await leaderboardService.GetAllUsers())
+                foreach(MemberDTO m in await leaderboardService.GetAllMembers())
                 {
                     List<string?> completedKataIds = await _client.GetCompletedKata(m.Username);
 

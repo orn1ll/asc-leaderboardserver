@@ -79,7 +79,7 @@ namespace LeaderboardServer.Migrations
                         .Annotation("Sqlite:Autoincrement", true),
                     UserEmail = table.Column<string>(type: "TEXT", nullable: false),
                     PasswordHash = table.Column<string>(type: "TEXT", nullable: false),
-                    PermissionLevel = table.Column<string>(type: "TEXT", nullable: false),
+                    Role = table.Column<string>(type: "TEXT", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
                     CreatedBy = table.Column<string>(type: "TEXT", nullable: false),
                     LastModifiedAt = table.Column<DateTime>(type: "TEXT", nullable: true),

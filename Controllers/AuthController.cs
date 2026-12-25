@@ -18,7 +18,7 @@ public class AuthController : ControllerBase
         _loginService = loginService;
     }
 
-    [HttpPost("login")]
+    [HttpPut("login")]
     public async Task<ActionResult> SignIn([FromBody] UserAuthDTO request)
     {
         var result = await _loginService.CheckLoginAsync(request.UserEmail, request.Password);

@@ -15,5 +15,5 @@ public class User : AuditableEntity
     
     [Required]
     [AllowedValues("ADMIN", "USER", "UNSPECIFIED", ErrorMessage = "Unknown Value")]
-    public string PermissionLevel { get; set; } = String.Empty;
+    public string Role { get; set; } = String.Empty;
 }

@@ -9,8 +9,9 @@ namespace APCServer.Services;
 public interface ILeaderboardService
 {
     public Task<List<MemberDTO>> GetTop(int num);
-    public Task<List<MemberDTO>> GetAllUsers();
+    public Task<List<MemberDTO>> GetAllMembers();
     public Task<List<KataDTO>> GetKatas();
+
     public Task<int> LogCompletion(string memberUsername, string kataRemoteId);
     public Task<int> AddKata(string kataRemoteId, string kataName, string kataUrl, int pointDifficulty);
     public Task<int> DelKata(string kataRemoteId);
@@ -35,7 +36,7 @@ public class LeaderboardService : ILeaderboardService
                                 .ToListAsync();
     }
 
-    public async Task<List<MemberDTO>> GetAllUsers()
+    public async Task<List<MemberDTO>> GetAllMembers()
     {
         return await _context.TrackedMember.OrderByDescending(x => x.TotalPoints)
                                 .Select(x => new MemberDTO(x.Username, x.TotalPoints))

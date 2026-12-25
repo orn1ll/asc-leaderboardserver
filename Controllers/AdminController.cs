@@ -12,14 +12,29 @@ namespace APCServer.Controllers;
 public class AdminController : ControllerBase
 {
     private readonly ILeaderboardService _leaderboardService;
+    private readonly ILoginService _loginService;
     private readonly ILogger<AdminController> _logger;
 
-    public AdminController(ILeaderboardService lbService, ILogger<AdminController> logger)
+    public AdminController(ILeaderboardService lbService, ILoginService loginService, ILogger<AdminController> logger)
     {
+        _loginService = loginService;
         _leaderboardService = lbService;
         _logger = logger;
     }
 
+    [HttpGet("users")]
+    public async Task<ActionResult<List<UserAdminDTO>>> GetUsers()
+    {
+        return Ok(await _loginService.GetAllUsers());
+    }
+
+    [HttpPost("users")]
+    public async Task<ActionResult> UpdateUser([FromBody] UserAdminRequestDTO request)
+    {
+        LoginResult res = await _loginService.SetUserParams(request.UserEmail, request.Role);
+        return res == LoginResult.Success ? Ok() : NotFound();
+    }
+    
     [HttpPost("members")]
     public async Task<ActionResult> AddMember([FromBody] MemberDTO request)
     {
