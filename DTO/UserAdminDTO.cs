@@ -6,9 +6,9 @@ public class UserAdminDTO
     public string Role { get; set; } = String.Empty;
     public DateTime JoinedAt { get; set; }
 
-    public UserAdminDTO(string email, string role, DateTime joinedAt)
+    public UserAdminDTO(string userEmail, string role, DateTime joinedAt)
     {
-        UserEmail = email;
+        UserEmail = userEmail;
         Role = role;
         JoinedAt = joinedAt;
     }
